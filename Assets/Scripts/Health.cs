@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.VFX;
 
 public class Health : MonoBehaviour, IDamageable
 {
-
+    [SerializeField] private VisualEffect damageEffect;
     [SerializeField] private Energy energyPrefab;
     [SerializeField] private Vector3 firePoint;
     private CharacterUI characterUI;
@@ -35,6 +36,7 @@ public class Health : MonoBehaviour, IDamageable
             return;
         }
         currentHealth -= amount;
+        damageEffect.Play();
         characterUI.UpdateLife(currentHealth);
         OnDamageTaken?.Invoke();
         if (currentHealth <= 0)

@@ -1,9 +1,12 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
+
+    public UnityEvent OnGameOver;
 
     [SerializeField] private GroupUI groupUI;
     [SerializeField] private int allies;
@@ -52,7 +55,7 @@ public class GameManager : MonoBehaviour
     {
         if (allies <= 0)
         {
-            Debug.Log("Game Over");
+            OnGameOver?.Invoke();
         }
     }
 }
